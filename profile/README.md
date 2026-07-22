@@ -55,7 +55,7 @@ is exactly what's signed.
 | | State |
 |---|---|
 | **Self-custody agent wallet** — one-line MCP skill, key stays on your machine; tools for wallet context, balances, DeFi positions (Aave v3 + ERC-4626), transfer preview, and message signing | ✅ **live** on ClawHub |
-| **Console edition (`rustok-wallet-tui`, v0.8.0)** — installs with **one command** (installer verifies the image's cosign signature before anything touches disk, pulls by digest); every on-chain send parks until a human approves it in `rustok console`; per-agent wallets for Claude / Cursor / Hermes | ✅ **live** |
+| **Console edition (`rustok-wallet-tui`, v0.8.1)** — installs with **one command**, no prerequisites to hunt down (the image is pulled by digest; if cosign is available the installer also verifies who built it); every on-chain send parks until a human approves it in `rustok console`; per-agent wallets for Claude / Cursor / Hermes | ✅ **live** |
 | **Hardened Rust core** — 13-crate workspace, edition 2024, `unsafe` forbidden, `cargo-deny` license/ban gates, ~190 tests | ✅ live |
 | **Server face** — gRPC (tonic) + HTTP gateway (Axum) + Python MCP server (SSE + stdio), OTLP tracing end-to-end | ✅ live |
 | **Uniswap × Rustok** — reference glue for agent-driven Uniswap execution: deterministic safety gates → EIP-712 order signing | 🧪 reference |
@@ -83,10 +83,10 @@ is exactly what's signed.
 A standard MCP client (Claude Desktop, Cursor, …) gets the wallet tools out of the box. Your key
 is generated and stays on your machine — no Rustok server holds it.
 
-**Console edition** — you approve every on-chain send. One command on Linux (amd64):
+**Console edition** — you approve every on-chain send. One command on Linux (amd64; Windows via WSL2):
 
 ```sh
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/rustok-org/mcp/wallet-tui-v0.8.0/scripts/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/rustok-org/mcp/wallet-tui-v0.8.1/scripts/install.sh | sh
 ```
 
 then `rustok init` → `rustok connect claude`. Listing: [clawhub.ai/rustok/skills/rustok-wallet-tui](https://clawhub.ai/rustok/skills/rustok-wallet-tui) ·
